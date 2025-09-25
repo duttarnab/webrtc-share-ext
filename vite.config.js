@@ -20,16 +20,22 @@ export default defineConfig({
     }),
   ],
   build: {
+    minify: false,
     outDir: 'dist',
     assetsDir: '', 
     rollupOptions: {
       input: {
         main: './index.html',
         background: './src/background/background.js',
+        content: './src/content/content.js',
       },
       output: {
         entryFileNames: (chunkInfo) => {
-          return chunkInfo.name === 'background' ? 'background.js' : '[name]-[hash].js';
+          return chunkInfo.name === 'background'
+          ? 'background.js'
+          : chunkInfo.name === 'content'
+            ? 'content.js'
+            : '[name]-[hash].js';
         },
       },
     },

@@ -29,6 +29,7 @@
       "default_popup": "index.html",
       "default_title": "Start Screen Sharing"
     },
+    "options_page": "index.html",
     "icons": {
       "48": "icon48.jpg"
     }

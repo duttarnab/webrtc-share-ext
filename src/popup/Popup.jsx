@@ -50,9 +50,9 @@ const Popup = () => {
       setSessionId(newSessionId);
 
       const streamId = await new Promise((resolve) => {
+        //const tab = tabs[0];
         chrome.desktopCapture.chooseDesktopMedia(
-          ['screen', 'window'],
-          (tab) => {},
+          ["screen", "window", "tab"],
           (streamId) => {
             resolve(streamId);
           }

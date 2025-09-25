@@ -11,12 +11,12 @@ fs.copyFileSync('public/manifest.json', 'dist/manifest.json');
 
 // Copy icons directory if it exists
 if (fs.existsSync('public/icons')) {
-  if (!fs.existsSync('dist/icons')) {
-    fs.mkdirSync('dist/icons');
+  if (fs.existsSync('dist/icons')) {
+    fs.rmSync('dist/icons', { recursive: true, force: true });
   }
   const icons = fs.readdirSync('public/icons');
   icons.forEach(icon => {
-    fs.copyFileSync(`public/icons/${icon}`, `dist/icons/${icon}`);
+    fs.copyFileSync(`public/icons/${icon}`, `dist/${icon}`);
   });
 }
 
