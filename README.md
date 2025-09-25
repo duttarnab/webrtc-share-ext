@@ -2,7 +2,6 @@
 
 **webrtc-share-ext** is a minimal extension (or helper) for enabling screen sharing / desktop capture capabilities in WebRTC-based applications. It provides bridging between a web page and browser-level screen capture APIs (e.g. via a browser extension) in situations where direct `getDisplayMedia` is insufficient or unavailable.
 
-> ⚠️ **Note**: This README is based on analysis of the repo structure and conventions. Please cross-check with the actual code for accuracy, and fill in missing bits (e.g. version, specific API nuances, examples).
 
 ---
 
