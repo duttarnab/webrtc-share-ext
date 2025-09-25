@@ -1,0 +1,35 @@
+{
+    "manifest_version": 3,
+    "name": "P2P Screen Share",
+    "version": "1.0.0",
+    "description": "Peer-to-Peer Screen Sharing Extension with React",
+    "permissions": [
+      "activeTab",
+      "desktopCapture",
+      "storage",
+      "scripting",
+      "tabs"
+    ],
+    "host_permissions": [
+      "https://*/*",
+      "http://*/*"
+    ],
+    "background": {
+      "service_worker": "background.js",
+      "type": "module"
+    },
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "run_at": "document_end"
+      }
+    ],
+    "action": {
+      "default_popup": "index.html",
+      "default_title": "Start Screen Sharing"
+    },
+    "icons": {
+      "48": "icon48.jpg"
+    }
+  }
